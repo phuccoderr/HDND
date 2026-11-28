@@ -354,7 +354,7 @@ const TableScrollContainer = React.forwardRef<
 >(({ className, stickyHeader, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("overflow-auto", stickyHeader && "max-h-[400px]", className)}
+    className={cn("overflow-auto", stickyHeader && "max-h-100", className)}
     {...props}
   />
 ));
@@ -517,7 +517,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
       <th
         ref={ref}
         className={cn(
-          "h-8 px-4 font-medium text-muted-foreground",
+          "h-8 px-4 font-medium text-muted-foreground text-xs",
           alignClass,
           sortable && "cursor-pointer select-none hover:text-foreground",
           className,
@@ -797,7 +797,7 @@ export function AnimatedTable<T extends { id: string | number }>({
             <div className="w-full sm:w-64">
               <TableSearch
                 value={searchValue}
-                onChange={onSearchChange || (() => {})}
+                onChange={onSearchChange || (() => { })}
                 placeholder={searchPlaceholder}
               />
             </div>

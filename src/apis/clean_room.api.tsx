@@ -1,7 +1,7 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { supabaseClient } from "./http.client";
 import { queryClient } from "@/lib/query-client";
-import type { Employee } from "./employee.api";
+import type { Employee } from "@/pages/users/components/employee-form.schema";
 
 export type CleanRoom = {
   id: number;

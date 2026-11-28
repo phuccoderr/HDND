@@ -61,6 +61,9 @@
 
   --color-purple-bg: var(--purple-bg);
   --color-purple-fg: var(--purple-fg);
+
+  --color-night-shift-bg: var(--night-shift-bg);
+  --color-night-shift-fg: var(--night-shift-fg);
 }
 
 :root {
@@ -111,6 +114,9 @@
 
   --purple-bg: oklch(95% 0.04 295);
   --purple-fg: oklch(45% 0.14 295);
+
+  --night-shift-bg: oklch(94% 0.03 260);
+  --night-shift-fg: oklch(40% 0.12 260);
 }
 
 .dark {
@@ -145,6 +151,9 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+
+  --night-shift-bg: oklch(25% 0.04 260);
+  --night-shift-fg: oklch(80% 0.08 260);
 }
 
 @layer base {

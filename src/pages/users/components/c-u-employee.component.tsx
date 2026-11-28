@@ -9,6 +9,7 @@ import EmployeeFormFields from "./employee-form-fields.component";
 import {
   defaultEmployeeFormValues,
   employeeFormSchema,
+  type Employee,
   type EmployeeFormValues,
 } from "./employee-form.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -19,7 +20,6 @@ import { useEffect } from "react";
 import {
   useInsertEmployee,
   useUpdateEmployee,
-  type Employee,
 } from "@/apis/employee.api";
 
 type Props = {
@@ -76,6 +76,7 @@ const CUEmployee = ({ open, onOpenChange, editingEmployee }: Props) => {
   useEffect(() => {
     if (editingEmployee) {
       form.reset({
+        numerical_order: editingEmployee.numerical_order,
         full_name: editingEmployee.full_name,
         type: editingEmployee.type,
         room: editingEmployee.room,
@@ -83,6 +84,12 @@ const CUEmployee = ({ open, onOpenChange, editingEmployee }: Props) => {
         color: editingEmployee.color,
         rank: editingEmployee.rank,
         position: editingEmployee.position,
+        date_of_birth: editingEmployee.date_of_birth,
+        citizen_id: editingEmployee.citizen_id,
+        phone_number: editingEmployee.phone_number,
+        service_number: editingEmployee.service_number,
+        hometown: editingEmployee.hometown,
+        permanent_address: editingEmployee.permanent_address
       });
     }
   }, [editingEmployee]);

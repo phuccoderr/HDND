@@ -9,7 +9,7 @@ import {
 import TimeInput, { type TimeValue } from "@/components/ui/time-input";
 import { Plus, Trash2 } from "lucide-react";
 import ComboboxFieldWork from "../../../components/combobox-common.component";
-import type { Employee } from "@/apis/employee.api";
+import type { Employee } from "@/pages/users/components/employee-form.schema";
 
 let idCounter = 0;
 export const nextId = (): string => `shift-${Date.now()}-${idCounter++}`;
@@ -197,11 +197,10 @@ export function ShiftColumn({
           return (
             <div
               key={shift.id}
-              className={`group flex items-center gap-2 rounded-lg border bg-background px-2 py-1.5 transition-colors ${
-                overlapIds.has(shift.id)
+              className={`group flex items-center gap-2 rounded-lg border bg-background px-2 py-1.5 transition-colors ${overlapIds.has(shift.id)
                   ? "border-destructive/60 bg-destructive/5"
                   : "border-border hover:border-foreground/20"
-              }`}
+                }`}
             >
               <div className="inline-flex items-center gap-1">
                 <TimeInput
@@ -227,7 +226,7 @@ export function ShiftColumn({
                 }}
                 optionLabel={(value) =>
                   value.full_name.split(" ")[
-                    value.full_name.split(" ").length - 1
+                  value.full_name.split(" ").length - 1
                   ]
                 }
               />

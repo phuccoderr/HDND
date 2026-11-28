@@ -45,11 +45,13 @@ export const ScheduleFormFields = ({ control }: Props) => {
         <CalenderField
           label="Bắt đầu ngày"
           name="start_datetime"
+          showTime
           control={control}
         />
         <CalenderField
           label="Kết thúc ngày"
           name="end_datetime"
+          showTime
           control={control}
         />
         <CheckboxField

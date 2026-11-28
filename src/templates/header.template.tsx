@@ -1,10 +1,115 @@
+import { Fragment, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, Moon, Sun } from "lucide-react";
+import {
+  Command,
+  CommandDialog,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandSeparator,
+} from "@/components/ui/command";
+import { Menu, Moon, Search, Sun } from "lucide-react";
 import { useTheme } from "./theme-provider.template";
 import { useSidebar } from "@/components/animate-ui/components/radix/sidebar";
+import { sidebarNavItems } from "./app-sidebar.template";
 import { useStoreButtonHeader } from "@/stores/work-space.store";
 import { useCurrentCommandQuery } from "@/apis/commands.api";
 import { useCurrentDutyQuery } from "@/apis/duties.api";
+
+const SidebarSearchCommand = () => {
+  const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        setOpen((prev) => !prev);
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  const handleSelect = (url: string) => {
+    setOpen(false);
+    navigate(url);
+  };
+
+  return (
+    <>
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        onClick={() => setOpen(true)}
+        className="text-muted-foreground gap-2"
+        aria-label="Tìm kiếm menu"
+      >
+        <Search data-icon="inline-start" />
+        <span className="hidden sm:inline">Tìm kiếm...</span>
+        <kbd className="pointer-events-none hidden h-5 items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground select-none sm:inline-flex">
+          Ctrl K
+        </kbd>
+      </Button>
+
+      <CommandDialog
+        open={open}
+        onOpenChange={setOpen}
+        title="Tìm kiếm điều hướng"
+        description="Tìm kiếm và chuyển nhanh đến các mục trong thanh bên"
+      >
+        <Command>
+          <CommandInput placeholder="Tìm trang trong thanh bên..." />
+          <CommandList>
+            <CommandEmpty>Không tìm thấy mục phù hợp.</CommandEmpty>
+            {sidebarNavItems.map((group, groupIdx) => (
+              <Fragment key={group.title}>
+                {groupIdx > 0 && <CommandSeparator />}
+                <CommandGroup heading={group.title}>
+                  {group.items.map((item) => {
+                    const Icon = item.icon;
+
+                    if (item.items && item.items.length > 0) {
+                      return item.items.map((subItem) => (
+                        <CommandItem
+                          key={subItem.url}
+                          value={`${group.title} ${item.title} ${subItem.title}`}
+                          onSelect={() => handleSelect(subItem.url)}
+                        >
+                          {Icon && <Icon />}
+                          <span>
+                            {item.title} — {subItem.title}
+                          </span>
+                        </CommandItem>
+                      ));
+                    }
+
+                    if (!item.url) return null;
+
+                    return (
+                      <CommandItem
+                        key={item.url}
+                        value={`${group.title} ${item.title}`}
+                        onSelect={() => handleSelect(item.url!)}
+                      >
+                        {Icon && <Icon />}
+                        <span>{item.title}</span>
+                      </CommandItem>
+                    );
+                  })}
+                </CommandGroup>
+              </Fragment>
+            ))}
+          </CommandList>
+        </Command>
+      </CommandDialog>
+    </>
+  );
+};
 
 const Header = () => {
   const { toggleSidebar } = useSidebar();
@@ -30,8 +135,9 @@ const Header = () => {
             <span>Trực ban: {duty?.employee?.full_name}</span>
           </div>
         </div>
-        {/* Theme */}
-        <div className="flex gap-2">
+        {/* Search & Theme */}
+        <div className="flex items-center gap-2">
+          <SidebarSearchCommand />
           {open && <Button onClick={() => handleClick()}>Lưu</Button>}
           <Button onClick={toggleTheme} variant="outline" size="icon">
             <Sun className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />

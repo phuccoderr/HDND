@@ -2,7 +2,6 @@ import { memo, useMemo, useState } from "react";
 
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import type { Employee } from "@/apis/employee.api";
 import type { Schedule } from "@/apis/schedules.api";
 import {
   formatHourRangeVn,
@@ -19,6 +18,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import type { Employee } from "@/pages/users/components/employee-form.schema";
 
 export const EmployeeShiftView = memo(function EmployeeShiftView({
   schedules,
@@ -55,7 +55,7 @@ export const EmployeeShiftView = memo(function EmployeeShiftView({
           options={employees}
           value={selected}
           onChange={setSelected}
-          getOptionLabel={(emp) => emp.full_name}
+          getOptionLabel={(emp) => emp?.full_name}
           placeholder="Chọn đồng chí..."
           searchPlaceholder="Tìm đồng chí..."
         />

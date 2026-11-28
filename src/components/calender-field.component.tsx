@@ -13,12 +13,14 @@ type Props<T extends FieldValues> = {
   control: Control<T>;
   name: Path<T>;
   label: string;
+  showTime?: boolean
 };
 
 export const CalenderField = <T extends FieldValues>({
   control,
   name,
   label,
+  showTime
 }: Props<T>) => (
   <Controller
     name={name}
@@ -28,7 +30,7 @@ export const CalenderField = <T extends FieldValues>({
         <FieldLabel>{label}</FieldLabel>
         <AnimatedCalendar
           mode="single"
-          showTime
+          showTime={showTime}
           size="sm"
           locale={vi}
           value={new Date(field.value) ?? new Date()}

@@ -21,12 +21,14 @@ import {
 import {
   AlarmClockCheck,
   CalendarSync,
-  ClipboardList,
   ChevronRight,
+  ClipboardList,
+  ShieldCheck,
   User,
   type LucideIcon,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Label } from "@/components/ui/label";
 
 export interface SidebarSubItem {
   title: string;
@@ -54,19 +56,11 @@ export const sidebarNavItems: SidebarGroupConfig[] = [
     items: [
       {
         title: "Lịch trực",
+        url: '/',
         icon: CalendarSync,
         tooltip: "lịch trực",
         isActive: true,
-        items: [
-          {
-            title: "Tổng hợp",
-            url: "/",
-          },
-          // {
-          //   title: "Ca trực",
-          //   url: "works",
-          // },
-        ],
+
       },
     ],
   },
@@ -86,26 +80,21 @@ export const sidebarNavItems: SidebarGroupConfig[] = [
     items: [
       {
         title: "Chấm công định lượng",
-        url: "/timekeeping",
+        url: "/files/timekeeping",
         icon: AlarmClockCheck,
         tooltip: "Chấm công định lượng",
       },
-    ],
-  },
-  {
-    title: "Kế hoạch TTKS",
-    items: [
       {
-        title: "Lịch tuần tra",
-        url: "/lich-khtts",
-        icon: CalendarSync,
-        tooltip: "Lịch tuần tra, kiểm soát",
+        title: "Kế hoạch tuần tra (KHTTS)",
+        url: "/files/khtts",
+        icon: ClipboardList,
+        tooltip: "Kế hoạch tuần tra kiểm soát bảo vệ mục tiêu",
       },
       {
-        title: "Kế hoạch tuần tra",
-        url: "/khtts",
-        icon: ClipboardList,
-        tooltip: "Kế hoạch tuần tra, kiểm soát",
+        title: "Lịch tuần tra (KHTTS)",
+        url: "/files/lich-khtts",
+        icon: ShieldCheck,
+        tooltip: "Lịch tuần tra kiểm soát",
       },
     ],
   },
@@ -120,9 +109,9 @@ export function AppSidebar() {
           alt="Photo"
           className="h-10 w-12  rounded-lg"
         />
-        <div className="grid flex-1 text-left text-sm leading-tight">
-          <span className="truncate font-semibold">Hội Đồng Nhân Dân</span>
-          <span className="truncate text-xs">PK02 Mục Tiêu</span>
+        <div className="grid flex-1 text-left leading-tight">
+          <Label variant="body" className="font-semibold">Hội Đồng Nhân Dân</Label>
+          <Label>PK02 Mục Tiêu</Label>
         </div>
       </SidebarHeader>
       <SidebarContent>
@@ -146,7 +135,7 @@ export function AppSidebar() {
                         <CollapsibleTrigger asChild>
                           <SidebarMenuButton tooltip={item.tooltip}>
                             {Icon && <Icon />}
-                            <span>{item.title}</span>
+                            <Label>{item.title}</Label>
                             <ChevronRight className="ml-auto transition-transform duration-300 group-data-[state=open]/collapsible:rotate-90" />
                           </SidebarMenuButton>
                         </CollapsibleTrigger>
@@ -156,7 +145,7 @@ export function AppSidebar() {
                               <SidebarMenuSubItem key={subIdx}>
                                 <SidebarMenuSubButton asChild>
                                   <Link to={subItem.url}>
-                                    <span>{subItem.title}</span>
+                                    <Label>{subItem.title}</Label>
                                   </Link>
                                 </SidebarMenuSubButton>
                               </SidebarMenuSubItem>

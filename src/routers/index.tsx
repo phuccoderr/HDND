@@ -47,15 +47,7 @@ const router = createBrowserRouter([
             <TimekeepingPage />
           </LazyPage>
         ),
-        path: "/timekeeping",
-      },
-      {
-        element: (
-          <LazyPage>
-            <LichKhttsPage />
-          </LazyPage>
-        ),
-        path: "/lich-khtts",
+        path: "/files/timekeeping",
       },
       {
         element: (
@@ -63,7 +55,15 @@ const router = createBrowserRouter([
             <KhttsPage />
           </LazyPage>
         ),
-        path: "/khtts",
+        path: "/files/khtts",
+      },
+      {
+        element: (
+          <LazyPage>
+            <LichKhttsPage />
+          </LazyPage>
+        ),
+        path: "/files/lich-khtts",
       },
     ],
   },

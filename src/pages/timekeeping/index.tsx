@@ -9,7 +9,7 @@ import {
 } from "./scheduleUtils";
 import { Label } from "@/components/ui/label";
 import { getColorMap } from "@/constants/colors-soft.const";
-import { useEmployeesQuery, type Employee } from "@/apis/employee.api";
+import { useEmployeesQuery } from "@/apis/employee.api";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { EmployeeShiftView } from "./components/employee-shift-view.component";
@@ -29,6 +29,10 @@ import {
 } from "@/components/ui/resizable";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useTimekeepingStore } from "@/stores/timekeeping.store";
+import type { Employee } from "@/pages/users/components/employee-form.schema";
+
+/** Night-shift slot hours that should be visually distinguished. */
+const NIGHT_SHIFT_HOURS = new Set([18, 20, 22, 0, 2, 4]);
 
 const TimekeepingPage = () => {
   const { data: employeesData } = useEmployeesQuery();
@@ -287,111 +291,125 @@ const TimekeepingPage = () => {
                               </tr>
                             </thead>
                             <tbody>
-                              {week.rows.map((row) => (
-                                <tr key={row.slotStartHour}>
-                                  <td className="sticky left-0 z-10 border border-border p-1 text-xs font-semibold tabular-nums">
-                                    {row.label}
-                                  </td>
-                                  {week.dates.map((dateKey) => {
-                                    const inMonth = isSameMonth(
-                                      dateKey,
-                                      currentYear,
-                                      currentMonth,
-                                    );
+                              {week.rows.map((row) => {
+                                const isNight = NIGHT_SHIFT_HOURS.has(row.slotStartHour);
+                                return (
+                                  <tr key={row.slotStartHour}>
+                                    <td
+                                      className={[
+                                        "sticky left-0 z-10 border border-border p-1 text-xs font-semibold tabular-nums",
+                                        isNight ? "bg-night-shift-bg text-night-shift-fg" : "",
+                                      ].join(" ")}
+                                    >
+                                      {row.label}
+                                    </td>
+                                    {week.dates.map((dateKey) => {
+                                      const inMonth = isSameMonth(
+                                        dateKey,
+                                        currentYear,
+                                        currentMonth,
+                                      );
 
-                                    if (!inMonth) {
+                                      if (!inMonth) {
+                                        return (
+                                          <td
+                                            key={dateKey}
+                                            className={[
+                                              "border border-border p-1 align-top",
+                                              isNight ? "bg-night-shift-bg" : "bg-accent",
+                                            ].join(" ")}
+                                          />
+                                        );
+                                      }
+
+                                      const events =
+                                        row.cellsByDate[dateKey] ?? [];
+                                      const employees = events.flatMap(
+                                        (e) => e.employees,
+                                      );
+                                      const employeeIdsInCell = new Set(
+                                        employees.map((emp) => emp.id),
+                                      );
+                                      const candidates = allEmployees.filter(
+                                        (emp) => !employeeIdsInCell.has(emp.id),
+                                      );
+
                                       return (
                                         <td
                                           key={dateKey}
-                                          className="border border-border bg-accent p-1 align-top"
-                                        />
-                                      );
-                                    }
-
-                                    const events =
-                                      row.cellsByDate[dateKey] ?? [];
-                                    const employees = events.flatMap(
-                                      (e) => e.employees,
-                                    );
-                                    const employeeIdsInCell = new Set(
-                                      employees.map((emp) => emp.id),
-                                    );
-                                    const candidates = allEmployees.filter(
-                                      (emp) => !employeeIdsInCell.has(emp.id),
-                                    );
-
-                                    return (
-                                      <td
-                                        key={dateKey}
-                                        className="border border-border p-1 align-top"
-                                      >
-                                        {employees.length === 0 ? (
-                                          <Label className="block p-1 text-center lg:text-xs">
-                                            —
-                                          </Label>
-                                        ) : (
-                                          <div className="flex flex-col gap-1">
-                                            {employees.map((emp) => {
-                                              const style =
-                                                getColorMap[emp.color] ??
-                                                getColorMap.blue;
-                                              return (
-                                                <div
-                                                  key={`${emp.id}-${dateKey}-${row.slotStartHour}`}
-                                                  className="group flex items-center justify-between gap-1.5 rounded-md px-2 py-1 ring-1 ring-inset text-[13px] leading-tight"
-                                                  title={`${emp.room} · ${emp.type === "DUTY" ? "Trực chốt" : "Nhân viên"}`}
-                                                  style={{
-                                                    backgroundColor:
-                                                      style.bgColor,
-                                                    color: style.textColor,
-                                                  }}
-                                                >
-                                                  <span className="truncate">
-                                                    {emp.full_name
-                                                      .split(" ")
-                                                      .findLast((emp) => emp)}
-                                                  </span>
-                                                  <button
-                                                    type="button"
-                                                    onClick={() =>
-                                                      handleRemoveEmployee(
-                                                        dateKey,
-                                                        row.slotStartHour,
-                                                        emp.id,
-                                                      )
-                                                    }
-                                                    className="ml-1 shrink-0 rounded-full px-1 text-xs opacity-0 hover:bg-black/10 group-hover:opacity-100"
-                                                    aria-label={`Xoá ${emp.full_name}`}
+                                          className={[
+                                            "border border-border p-1 align-top",
+                                            isNight ? "bg-night-shift-bg text-night-shift-fg" : "",
+                                          ].join(" ")}
+                                        >
+                                          {employees.length === 0 ? (
+                                            <Label className="block p-1 text-center lg:text-xs">
+                                              —
+                                            </Label>
+                                          ) : (
+                                            <div className="flex flex-col gap-1">
+                                              {employees.map((emp) => {
+                                                const style =
+                                                  getColorMap[emp.color] ??
+                                                  getColorMap.blue;
+                                                return (
+                                                  <div
+                                                    key={`${emp.id}-${dateKey}-${row.slotStartHour}`}
+                                                    className="group flex items-center justify-between gap-1.5 rounded-md px-2 py-1 ring-1 ring-inset text-[13px] leading-tight"
+                                                    title={`${emp.room} · ${emp.type === "DUTY" ? "Trực chốt" : "Nhân viên"}`}
+                                                    style={{
+                                                      backgroundColor:
+                                                        style.bgColor,
+                                                      color: style.textColor,
+                                                    }}
                                                   >
-                                                    ×
-                                                  </button>
-                                                </div>
-                                              );
-                                            })}
-                                          </div>
-                                        )}
-                                        <SearchableSelect
-                                          options={candidates}
-                                          onChange={(emp) =>
-                                            handleAddEmployee(
-                                              dateKey,
-                                              row.slotStartHour,
-                                              emp,
-                                            )
-                                          }
-                                          getOptionLabel={(emp) =>
-                                            emp.full_name
-                                          }
-                                          searchKeys={["full_name"]}
-                                          placeholder="+ Thêm"
-                                          searchPlaceholder="Tìm đồng chí..."
-                                          triggerClassName="mt-1 border border-border border-dashed"
-                                        />
-                                      </td>
-                                    );
-                                  })}
-                                </tr>
-                              ))}
+                                                    <span className="truncate">
+                                                      {emp.full_name
+                                                        .split(" ")
+                                                        .findLast((emp) => emp)}
+                                                    </span>
+                                                    <button
+                                                      type="button"
+                                                      onClick={() =>
+                                                        handleRemoveEmployee(
+                                                          dateKey,
+                                                          row.slotStartHour,
+                                                          emp.id,
+                                                        )
+                                                      }
+                                                      className="ml-1 shrink-0 rounded-full px-1 text-xs opacity-0 hover:bg-black/10 group-hover:opacity-100"
+                                                      aria-label={`Xoá ${emp.full_name}`}
+                                                    >
+                                                      ×
+                                                    </button>
+                                                  </div>
+                                                );
+                                              })}
+                                            </div>
+                                          )}
+                                          <SearchableSelect
+                                            options={candidates}
+                                            onChange={(emp) =>
+                                              handleAddEmployee(
+                                                dateKey,
+                                                row.slotStartHour,
+                                                emp,
+                                              )
+                                            }
+                                            getOptionLabel={(emp) =>
+                                              emp.full_name
+                                            }
+                                            searchKeys={["full_name"]}
+                                            placeholder="+ Thêm"
+                                            searchPlaceholder="Tìm đồng chí..."
+                                            triggerClassName="mt-1 border border-border border-dashed"
+                                          />
+                                        </td>
+                                      );
+                                    })}
+                                  </tr>
+                                );
+                              })}
                             </tbody>
                           </table>
                         </div>

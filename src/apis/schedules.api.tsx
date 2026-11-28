@@ -1,8 +1,8 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import type { SetStateAction } from "react";
 import { supabaseClient } from "./http.client";
-import type { Employee } from "./employee.api";
 import { queryClient } from "@/lib/query-client";
+import type { Employee } from "@/pages/users/components/employee-form.schema";
 
 export type Schedule = {
   id: number;

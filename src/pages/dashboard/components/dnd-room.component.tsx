@@ -24,9 +24,9 @@ import { RestrictToWindow } from "@dnd-kit/dom/modifiers";
 import {
   useEmployeesQuery,
   useUpdateEmployees,
-  type Employee,
 } from "@/apis/employee.api";
 import { toast } from "sonner";
+import type { Employee } from "@/pages/users/components/employee-form.schema";
 
 type RoomKey = "ROOM1" | "ROOM3";
 

@@ -1,31 +1,8 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { supabaseClient } from "./http.client";
 import { queryClient } from "@/lib/query-client";
+import type { Employee } from "@/pages/users/components/employee-form.schema";
 
-export type Employee = {
-  id: number;
-  numerical_order: number;
-  full_name: string;
-  type: "EMPLOYEE" | "COMMAND" | "DUTY";
-  room: "ROOM1" | "ROOM3" | null;
-  order: number;
-  color: string;
-  rank:
-    | "BINH_NHI"
-    | "BINH_NHAT"
-    | "HA_SI"
-    | "TRUNG_SI"
-    | "THUONG_SI"
-    | "THIEU_UY"
-    | "TRUNG_UY"
-    | "THUONG_UY"
-    | "DAI_UY"
-    | "THIEU_TA"
-    | "TRUNG_TA"
-    | "THUONG_TA"
-    | "DAI_TA";
-  position: string;
-};
 
 const employeesQueryKey = ["employees"] as const;
 
@@ -100,14 +77,24 @@ export const useEmployeeQuery = (id?: number) => {
 export const useDeleteEmployee = () => {
   return useMutation({
     mutationFn: async (id: number) => {
-      const { error } = await supabaseClient
+
+      const { error: cmdError } = await supabaseClient
+        .from("commands")
+        .delete()
+        .eq("employee_id", id);
+
+      if (cmdError) {
+        console.error(`Error deleting employee ${id}:`, cmdError);
+        throw cmdError;
+      }
+      const { error: empError } = await supabaseClient
         .from("employees")
         .delete()
         .eq("id", id);
 
-      if (error) {
-        console.error(`Error deleting employee ${id}:`, error);
-        throw error;
+      if (empError) {
+        console.error(`Error deleting employee ${id}:`, empError);
+        throw empError;
       }
 
       return id;

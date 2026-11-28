@@ -20,9 +20,8 @@ import {
   HeightRule,
   TabStopType,
 } from "docx";
-import type { Employee } from "@/apis/employee.api";
 import { DocxHelper } from "@/utils/docx.util";
-import { EMPLOYEE_RANK_LABELS } from "@/pages/users/components/employee-form.schema";
+import { EMPLOYEE_RANK_LABELS, type Employee } from "@/pages/users/components/employee-form.schema";
 
 const CELL_BORDER = { style: BorderStyle.SINGLE, size: 4, color: "000000" };
 const ALL_BORDERS = {
@@ -211,12 +210,12 @@ export async function exportEmployeeScheduleToWord(
           run: { size: DocxHelper.getSize(13) },
           children: text
             ? [
-                new TextRun({
-                  text,
-                  bold: opts.bold,
-                  size: DocxHelper.getSize(13),
-                }),
-              ]
+              new TextRun({
+                text,
+                bold: opts.bold,
+                size: DocxHelper.getSize(13),
+              }),
+            ]
             : [],
         }),
       ],
@@ -244,30 +243,30 @@ export async function exportEmployeeScheduleToWord(
       const dateCell =
         idx === 0
           ? new TableCell({
-              width: DocxHelper.dxaToCmRaw(3.79),
-              verticalAlign: VerticalAlign.CENTER,
-              borders: ALL_BORDERS,
-              verticalMerge: VerticalMergeType.RESTART,
-              children: [
-                new Paragraph({
-                  alignment: AlignmentType.CENTER,
-                  children: [
-                    new TextRun({
-                      text: formatVnDate(dateKey),
-                      size: DocxHelper.getSize(14),
-                      font: "Times New Roman",
-                    }),
-                  ],
-                }),
-              ],
-            })
+            width: DocxHelper.dxaToCmRaw(3.79),
+            verticalAlign: VerticalAlign.CENTER,
+            borders: ALL_BORDERS,
+            verticalMerge: VerticalMergeType.RESTART,
+            children: [
+              new Paragraph({
+                alignment: AlignmentType.CENTER,
+                children: [
+                  new TextRun({
+                    text: formatVnDate(dateKey),
+                    size: DocxHelper.getSize(14),
+                    font: "Times New Roman",
+                  }),
+                ],
+              }),
+            ],
+          })
           : new TableCell({
-              width: DocxHelper.dxaToCmRaw(3.79),
-              verticalAlign: VerticalAlign.CENTER,
-              borders: ALL_BORDERS,
-              verticalMerge: VerticalMergeType.CONTINUE,
-              children: [new Paragraph("")],
-            });
+            width: DocxHelper.dxaToCmRaw(3.79),
+            verticalAlign: VerticalAlign.CENTER,
+            borders: ALL_BORDERS,
+            verticalMerge: VerticalMergeType.CONTINUE,
+            children: [new Paragraph("")],
+          });
 
       const timeCell = new TableCell({
         width: DocxHelper.dxaToCmRaw(6.31),

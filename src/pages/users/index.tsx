@@ -1,22 +1,20 @@
 import { useMemo, useState } from "react";
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
-import {
-  useDeleteEmployee,
-  useEmployeesQuery,
-  type Employee,
-} from "@/apis/employee.api";
+import { useDeleteEmployee, useEmployeesQuery } from "@/apis/employee.api";
 import {
   AnimatedTable,
   type ColumnDef,
   type SortDirection,
 } from "@/components/ui/animated-table";
 import { Button } from "@/components/ui/button";
+import { getColorMap } from "@/constants/colors-soft.const";
 import CUEmployee from "./components/c-u-employee.component";
 import {
   EMPLOYEE_RANK_LABELS,
   employeeRooms,
   employeeTypes,
+  type Employee,
 } from "./components/employee-form.schema";
 import {
   AlertDialog,
@@ -28,13 +26,16 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { DateHelper } from "@/utils/date.util";
+import { Label } from "@/components/ui/label";
 
 const getEmployeeTypeLabel = (type: Employee["type"]) => {
   return employeeTypes.find((item) => item.value === type)?.label ?? type;
 };
 
-const getEmployeeRoomLabel = (type: Employee["room"]) => {
-  return employeeRooms.find((item) => item.value === type)?.label ?? type;
+const getEmployeeRoomLabel = (room: Employee["room"]) => {
+  if (!room) return "—";
+  return employeeRooms.find((item) => item.value === room)?.label ?? room;
 };
 
 const UserPage = () => {
@@ -42,7 +43,7 @@ const UserPage = () => {
   const [isOpenDelete, setIsOpenDelete] = useState(false);
   const [editingEmployee, setEditingEmployee] = useState<Employee | null>(null);
   const [searchValue, setSearchValue] = useState("");
-  const [sortColumn, setSortColumn] = useState<string>("full_name");
+  const [sortColumn, setSortColumn] = useState<string>("numerical_order");
   const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
   const { data: employees, isLoading: empIsLoading } = useEmployeesQuery();
   const { mutateAsync: empMutateDelete } = useDeleteEmployee();
@@ -84,15 +85,31 @@ const UserPage = () => {
       .filter((employee) => {
         if (!query) return true;
 
-        const searchableText =
-          `${employee.full_name} ${getEmployeeTypeLabel(employee.type)}`.toLowerCase();
+        const searchableText = [
+          employee.id,
+          employee.numerical_order,
+          employee.full_name,
+          EMPLOYEE_RANK_LABELS[employee.rank] ?? employee.rank,
+          employee.position,
+          getEmployeeTypeLabel(employee.type),
+          getEmployeeRoomLabel(employee.room),
+          employee.color,
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
         return searchableText.includes(query);
       })
       .sort((a, b) => {
         const left = a[sortColumn as keyof Employee];
         const right = b[sortColumn as keyof Employee];
-        const leftValue = String(left).toLowerCase();
-        const rightValue = String(right).toLowerCase();
+
+        if (typeof left === "number" && typeof right === "number") {
+          return sortDirection === "asc" ? left - right : right - left;
+        }
+
+        const leftValue = String(left ?? "").toLowerCase();
+        const rightValue = String(right ?? "").toLowerCase();
 
         if (leftValue < rightValue) {
           return sortDirection === "asc" ? -1 : 1;
@@ -111,11 +128,44 @@ const UserPage = () => {
   const columns = useMemo<ColumnDef<Employee>[]>(
     () => [
       {
+        id: "numerical_order",
+        header: "STT",
+        accessorKey: "numerical_order",
+        sortable: true,
+        align: "center",
+        cell: (row) => (
+          <Label className="font-medium">{row.numerical_order}</Label>
+        ),
+      },
+      {
         id: "full_name",
         header: "Họ và tên",
         accessorKey: "full_name",
         sortable: true,
-        cell: (row) => <span>{row.full_name}</span>,
+        cell: (row) => <Label className="font-medium">{row.full_name}</Label>,
+      },
+      {
+        id: "service_number",
+        header: "Số hiệu cand",
+        accessorKey: "service_number",
+        sortable: true,
+        cell: (row) => (
+          <Label className="font-medium">{row.service_number}</Label>
+        ),
+      },
+      {
+        id: "date_of_birth",
+        header: "Năm sinh",
+        accessorKey: "date_of_birth",
+        sortable: true,
+        cell: (row) => (
+          <Label className="font-medium">
+            {
+              DateHelper.getDateWithString({ date: row.date_of_birth ?? "" })
+                .dateString
+            }
+          </Label>
+        ),
       },
       {
         id: "rank",
@@ -123,7 +173,7 @@ const UserPage = () => {
         accessorKey: "rank",
         sortable: true,
         cell: (row) => (
-          <span>{EMPLOYEE_RANK_LABELS[row.rank] ?? row.rank}</span>
+          <Label>{EMPLOYEE_RANK_LABELS[row.rank] ?? row.rank}</Label>
         ),
       },
       {
@@ -131,21 +181,75 @@ const UserPage = () => {
         header: "Chức vụ",
         accessorKey: "position",
         sortable: true,
-        cell: (row) => <span>{row.position}</span>,
+        cell: (row) => <Label>{row.position}</Label>,
       },
       {
         id: "type",
         header: "Loại",
         accessorKey: "type",
         sortable: true,
-        cell: (row) => <span>{getEmployeeTypeLabel(row.type)}</span>,
+        cell: (row) => <Label>{getEmployeeTypeLabel(row.type)}</Label>,
+      },
+      {
+        id: "citizen_id",
+        header: "CCCD",
+        accessorKey: "citizen_id",
+        sortable: true,
+        cell: (row) => <Label>{row.citizen_id}</Label>,
+      },
+      {
+        id: "SDT",
+        header: "Số điện thoại",
+        accessorKey: "phone_number",
+        sortable: true,
+        cell: (row) => <Label>{row.phone_number}</Label>,
+      },
+      {
+        id: "permanent_address",
+        header: "Thường Trú",
+        accessorKey: "permanent_address",
+        sortable: true,
+        cell: (row) => <Label>{row.permanent_address}</Label>,
+      },
+      {
+        id: "hometown",
+        header: "Quê quán",
+        accessorKey: "hometown",
+        sortable: true,
+        cell: (row) => <Label>{row.hometown}</Label>,
       },
       {
         id: "room",
         header: "Phòng",
         accessorKey: "room",
         sortable: true,
-        cell: (row) => <span>{getEmployeeRoomLabel(row.room)}</span>,
+        cell: (row) => <Label>{getEmployeeRoomLabel(row.room)}</Label>,
+      },
+      {
+        id: "color",
+        header: "Màu sắc",
+        accessorKey: "color",
+        sortable: true,
+        cell: (row) => {
+          const colorInfo = getColorMap[row.color];
+          return (
+            <div className="flex items-center gap-2">
+              <Label
+                style={{
+                  backgroundColor: colorInfo?.bgColor,
+                  borderColor: colorInfo?.textColor,
+                }}
+                className="h-4 w-4 rounded border shrink-0"
+              />
+              <Label
+                style={{ color: colorInfo?.textColor }}
+                className="text-sm font-medium capitalize"
+              >
+                {row.color}
+              </Label>
+            </div>
+          );
+        },
       },
       {
         id: "actions",

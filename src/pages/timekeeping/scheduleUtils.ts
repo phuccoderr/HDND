@@ -1,6 +1,7 @@
 import type { Schedule } from "@/apis/schedules.api";
 import type { ScheduleRow, ScheduleWeek } from "./schedule";
-import type { Employee } from "@/apis/employee.api";
+import type { Employee } from "../users/components/employee-form.schema";
+
 
 /**
  * Roster row order, top to bottom, exactly as printed in the source sheet:

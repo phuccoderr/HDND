@@ -1,6 +1,6 @@
-import type { Employee } from "@/apis/employee.api";
+
 import type { Schedule } from "@/apis/schedules.api";
-import { EMPLOYEE_RANK_LABELS } from "@/pages/users/components/employee-form.schema";
+import { EMPLOYEE_RANK_LABELS, type Employee } from "@/pages/users/components/employee-form.schema";
 import { ExcelHelper } from "@/utils/excel.util";
 import ExcelJS from "exceljs";
 import { saveAs } from "file-saver";
