@@ -139,10 +139,10 @@ const TimekeepingPage = () => {
     <div className="m-4">
       <header className="mb-6 flex items-center justify-between">
         <div>
-          <Label className="text-sm lg:text-xl font-bold uppercase">
+          <Label variant="title" className="font-bold uppercase">
             Chấm công định lượng — Tháng {currentMonth}/{2026}
           </Label>
-          <Label className="mt-1 text-xs lg:text-sm text-muted-foreground">
+          <Label className="mt-1 text-xs text-muted-foreground">
             Tổng hợp chấm công định lượng, bao gồm xuất file báo cáo, danh sách
             ca trực, danh sách chấm công...
           </Label>
@@ -156,7 +156,7 @@ const TimekeepingPage = () => {
           >
             <ChevronLeft />
           </Button>
-          <span className="min-w-20 text-center text-sm font-semibold tabular-nums">
+          <span className="min-w-20 text-center text-xs font-semibold tabular-nums">
             Tháng {currentMonth}/{currentYear}
           </span>
 
@@ -169,7 +169,6 @@ const TimekeepingPage = () => {
             <ChevronRight />
           </Button>
           <Button
-            size="sm"
             variant="outline"
             className="flex gap-2 items-center"
             onClick={handleExportMoneyExcel}
@@ -178,7 +177,6 @@ const TimekeepingPage = () => {
             <Label>Tiền ĐL</Label>
           </Button>
           <Button
-            size="sm"
             variant="outline"
             className="flex gap-2 items-center"
             onClick={handleExportTimekeepingExcel}
@@ -187,7 +185,6 @@ const TimekeepingPage = () => {
             <Label>Chấm công</Label>
           </Button>
           <Button
-            size="sm"
             variant="outline"
             className="flex gap-2 items-center"
             onClick={handleExportExcel}
@@ -201,11 +198,7 @@ const TimekeepingPage = () => {
             onChange={handleExportEmployeeWord}
             getOptionLabel={(emp) => emp.full_name}
             renderTrigger={(_selected, _isOpen) => (
-              <Button
-                size="sm"
-                variant="outline"
-                className="flex gap-2 items-center"
-              >
+              <Button variant="outline" className="flex gap-2 items-center">
                 <FaRegFileWord />
                 <Label>Báo cáo</Label>
               </Button>
@@ -292,13 +285,17 @@ const TimekeepingPage = () => {
                             </thead>
                             <tbody>
                               {week.rows.map((row) => {
-                                const isNight = NIGHT_SHIFT_HOURS.has(row.slotStartHour);
+                                const isNight = NIGHT_SHIFT_HOURS.has(
+                                  row.slotStartHour,
+                                );
                                 return (
                                   <tr key={row.slotStartHour}>
                                     <td
                                       className={[
                                         "sticky left-0 z-10 border border-border p-1 text-xs font-semibold tabular-nums",
-                                        isNight ? "bg-night-shift-bg text-night-shift-fg" : "",
+                                        isNight
+                                          ? "bg-night-shift-bg text-night-shift-fg"
+                                          : "",
                                       ].join(" ")}
                                     >
                                       {row.label}
@@ -316,7 +313,9 @@ const TimekeepingPage = () => {
                                             key={dateKey}
                                             className={[
                                               "border border-border p-1 align-top",
-                                              isNight ? "bg-night-shift-bg" : "bg-accent",
+                                              isNight
+                                                ? "bg-night-shift-bg"
+                                                : "bg-accent",
                                             ].join(" ")}
                                           />
                                         );
@@ -339,7 +338,9 @@ const TimekeepingPage = () => {
                                           key={dateKey}
                                           className={[
                                             "border border-border p-1 align-top",
-                                            isNight ? "bg-night-shift-bg text-night-shift-fg" : "",
+                                            isNight
+                                              ? "bg-night-shift-bg text-night-shift-fg"
+                                              : "",
                                           ].join(" ")}
                                         >
                                           {employees.length === 0 ? (

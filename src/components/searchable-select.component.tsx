@@ -87,13 +87,12 @@ const SearchableSelect = <T,>({
         )}
       </PopoverTrigger>
 
-      <PopoverContent className="w-64 p-2 gap-2" align="start">
+      <PopoverContent className="w-64 gap-2" align="start">
         <Input
           autoFocus
           placeholder={searchPlaceholder}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="h-6! text-xs "
         />
 
         <ScrollArea className="h-56">
@@ -114,7 +113,7 @@ const SearchableSelect = <T,>({
                     setSearch("");
                     setOpen(false);
                   }}
-                  className="block w-full rounded p-2 text-left font-normal"
+                  className="block w-full rounded text-left font-normal p-0"
                 >
                   {renderOption ? renderOption(option) : getOptionLabel(option)}
                 </Button>

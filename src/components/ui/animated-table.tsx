@@ -15,6 +15,7 @@ import { AnimatePresence, motion } from "motion/react";
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "./input-group";
+import { ScrollArea, ScrollBar } from "./scroll-area";
 
 // Types
 export type SortDirection = "asc" | "desc" | null;
@@ -350,13 +351,23 @@ AnimatedTableRoot.displayName = "AnimatedTableRoot";
 // Table Scroll Container
 const TableScrollContainer = React.forwardRef<
   HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement> & { stickyHeader?: boolean }
->(({ className, stickyHeader, ...props }, ref) => (
-  <div
+  React.ComponentPropsWithoutRef<typeof ScrollArea> & {
+    stickyHeader?: boolean;
+  }
+>(({ className, stickyHeader, children, ...props }, ref) => (
+  <ScrollArea
     ref={ref}
-    className={cn("overflow-auto", stickyHeader && "max-h-100", className)}
+    className={cn(
+      "w-full",
+      stickyHeader &&
+        "[&_[data-radix-scroll-area-viewport]]:max-h-100 [&_[data-slot=scroll-area-viewport]]:max-h-100",
+      className,
+    )}
     {...props}
-  />
+  >
+    <div className="w-full pb-2.5">{children}</div>
+    <ScrollBar orientation="horizontal" />
+  </ScrollArea>
 ));
 TableScrollContainer.displayName = "TableScrollContainer";
 
@@ -797,7 +808,7 @@ export function AnimatedTable<T extends { id: string | number }>({
             <div className="w-full sm:w-64">
               <TableSearch
                 value={searchValue}
-                onChange={onSearchChange || (() => { })}
+                onChange={onSearchChange || (() => {})}
                 placeholder={searchPlaceholder}
               />
             </div>

@@ -8,12 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  Download,
-  RotateCcw,
-  ShieldCheck,
-  Calendar,
-} from "lucide-react";
+import { Download, RotateCcw, ShieldCheck, Calendar } from "lucide-react";
 import type { KhttsParams } from "../types";
 
 interface KhttsToolbarProps {
@@ -42,12 +37,11 @@ export function KhttsToolbar({
             <ShieldCheck className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-lg font-bold tracking-tight">
-              Kế Hoạch Tuần Tra, Kiểm Soát (KHTTS)
-            </h2>
-            <p className="text-xs text-muted-foreground">
-              Vũ trang canh gác bảo vệ an toàn mục tiêu Đoàn ĐBQH và HĐND thành phố Cần Thơ
-            </p>
+            <Label variant="title">Kế Hoạch Tuần Tra, Kiểm Soát (KHTTS)</Label>
+            <Label className="text-muted-foreground">
+              Vũ trang canh gác bảo vệ an toàn mục tiêu Đoàn ĐBQH và HĐND thành
+              Labelhố Cần Thơ
+            </Label>
           </div>
         </div>
 
@@ -56,9 +50,7 @@ export function KhttsToolbar({
           <Button
             type="button"
             variant="outline"
-            size="sm"
             onClick={onReset}
-            className="gap-1.5 h-8 text-xs"
             title="Đặt lại các thông số mặc định"
           >
             <RotateCcw className="h-3.5 w-3.5" />
@@ -71,10 +63,12 @@ export function KhttsToolbar({
             size="sm"
             onClick={onExport}
             disabled={isExporting || isGeneratingBlob}
-            className="gap-1.5 h-8 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white"
+            className="bg-emerald-600 hover:bg-emerald-700 text-white"
           >
             <Download className="h-3.5 w-3.5" />
-            {isExporting ? "Đang xuất..." : "Xuất file Word (.docx)"}
+            <Label>
+              {isExporting ? "Đang xuất..." : "Xuất file Word (.docx)"}
+            </Label>
           </Button>
         </div>
       </div>
@@ -83,7 +77,7 @@ export function KhttsToolbar({
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3">
         {/* Chọn Tháng */}
         <div className="flex flex-col gap-1.5">
-          <Label className="text-xs font-medium text-muted-foreground flex items-center gap-1">
+          <Label className="text-muted-foreground flex items-center gap-1">
             <Calendar className="h-3.5 w-3.5" />
             Tháng
           </Label>
@@ -91,7 +85,7 @@ export function KhttsToolbar({
             value={String(params.month)}
             onValueChange={(val) => onChangeParams({ month: Number(val) })}
           >
-            <SelectTrigger className="w-full h-8">
+            <SelectTrigger className="w-full">
               <SelectValue placeholder="Chọn tháng" />
             </SelectTrigger>
             <SelectContent>
@@ -106,7 +100,7 @@ export function KhttsToolbar({
 
         {/* Chọn Năm */}
         <div className="flex flex-col gap-1.5">
-          <Label className="text-xs font-medium text-muted-foreground flex items-center gap-1">
+          <Label className="text-muted-foreground flex items-center gap-1">
             <Calendar className="h-3.5 w-3.5" />
             Năm
           </Label>

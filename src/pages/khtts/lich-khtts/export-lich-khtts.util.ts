@@ -64,9 +64,10 @@ export function generateLichKhttsRows(
   const equipmentDefault = options?.equipmentDefault || "Dùi cui, khóa số 8";
 
   // Lấy danh sách thành viên từ options hoặc fallback
-  let memberPool = options?.employees
-    ?.filter((e) => e.type !== "COMMAND" && e.full_name)
-    .map((e) => e.full_name) ?? [];
+  let memberPool =
+    options?.employees
+      ?.filter((e) => e.type !== "COMMAND" && e.full_name)
+      .map((e) => e.full_name) ?? [];
 
   if (memberPool.length === 0) {
     memberPool = options?.employees?.map((e) => e.full_name) ?? [];
@@ -112,7 +113,6 @@ export function createLichKhttsDocument(params: LichKhttsParams): Document {
   const {
     month,
     year,
-    unitName = "Văn phòng Đoàn ĐBQH và HĐND TP. Cần Thơ",
     leaderName = "Vũ Quốc Ca",
     equipmentDefault = "Dùi cui, khóa số 8",
     shiftsPerDay = 4,
@@ -124,11 +124,11 @@ export function createLichKhttsDocument(params: LichKhttsParams): Document {
     params.rows && params.rows.length > 0
       ? params.rows
       : generateLichKhttsRows(month, year, {
-        shiftsPerDay,
-        employees,
-        leaderName,
-        equipmentDefault,
-      });
+          shiftsPerDay,
+          employees,
+          leaderName,
+          equipmentDefault,
+        });
 
   const totalShifts = rows.length;
   const memberSet = new Set(rows.map((r) => r.member));
@@ -221,7 +221,7 @@ export function createLichKhttsDocument(params: LichKhttsParams): Document {
                 alignment: AlignmentType.RIGHT,
                 spacing: {
                   after: 120,
-                  before: 120
+                  before: 120,
                 },
                 children: [
                   new TextRun({
@@ -283,7 +283,7 @@ export function createLichKhttsDocument(params: LichKhttsParams): Document {
         new TextRun({
           text: "Căn cứ luật Cảnh sát cơ động ngày 14 tháng 6 năm 2022;",
           size: DocxHelper.getSize(14),
-          break: 1
+          break: 1,
         }),
       ],
     }),
@@ -331,7 +331,7 @@ export function createLichKhttsDocument(params: LichKhttsParams): Document {
       },
       children: [
         new TextRun({
-          text: `Mục tiêu ${unitName} xây dựng Lịch tổ chức Tuần tra, vũ trang canh gác bảo vệ mục tiêu ${unitName} tháng ${month}/${year} cụ thể như sau:`,
+          text: `Mục tiêu Văn phòng Đoàn ĐBQH và HĐND TP. Cần Thơ xây dựng Lịch tổ chức Tuần tra, vũ trang canh gác bảo vệ mục tiêu Văn phòng Đoàn ĐBQH và HĐND TP. Cần Thơ tháng ${month}/${year} cụ thể như sau:`,
           size: DocxHelper.getSize(14),
         }),
       ],
@@ -360,9 +360,9 @@ export function createLichKhttsDocument(params: LichKhttsParams): Document {
       },
       children: [
         new TextRun({
-          text: `- Mục tiêu ${unitName}: `,
+          text: `- Mục tiêu Văn phòng Đoàn ĐBQH và HĐND TP. Cần Thơ: `,
           size: DocxHelper.getSize(14),
-          bold: true
+          bold: true,
         }),
         new TextRun({
           text: `Tuần tra trên các tuyến đường nội bộ trong cơ quan; trên vỉa hè cơ quan theo tuyến `,
@@ -372,7 +372,7 @@ export function createLichKhttsDocument(params: LichKhttsParams): Document {
           text: `đường Quang Trung và một phần đoạn đường hẻm 50, đường Quang Trung.`,
           italics: true,
           size: DocxHelper.getSize(14),
-        })
+        }),
       ],
     }),
     new Paragraph({
@@ -443,7 +443,7 @@ export function createLichKhttsDocument(params: LichKhttsParams): Document {
       },
       children: [
         new TextRun({
-          text: `- Lực lượng tham gia: CBCS CSBV mục tiêu ${unitName} : ${memberCount} đồng chí.`,
+          text: `- Lực lượng tham gia: CBCS CSBV mục tiêu Văn phòng Đoàn ĐBQH và HĐND TP. Cần Thơ : ${memberCount} đồng chí.`,
           size: DocxHelper.getSize(14),
         }),
       ],
@@ -469,9 +469,9 @@ export function createLichKhttsDocument(params: LichKhttsParams): Document {
       },
       children: [
         new TextRun({
-          text: `+ Mục tiêu ${unitName}:`,
+          text: `+ Mục tiêu Văn phòng Đoàn ĐBQH và HĐND TP. Cần Thơ:`,
           size: DocxHelper.getSize(14),
-          bold: true
+          bold: true,
         }),
       ],
     }),
@@ -517,17 +517,40 @@ export function createLichKhttsDocument(params: LichKhttsParams): Document {
     });
 
   const headerRow = new TableRow({
-
     tableHeader: true,
     height: { value: DocxHelper.cmToDxa(0.8), rule: HeightRule.ATLEAST },
     children: [
       createCell(COL_TT, "TT", { bold: true, center: true, fontSize: 12 }),
-      createCell(COL_DATE, "Ngày tháng", { bold: true, center: true, fontSize: 12 }),
-      createCell(COL_TIME, "Thời gian", { bold: true, center: true, fontSize: 12 }),
-      createCell(COL_LEADER, "Tổ trưởng", { bold: true, center: true, fontSize: 12 }),
-      createCell(COL_MEMBER, "Tổ viên", { bold: true, center: true, fontSize: 12 }),
-      createCell(COL_EQUIP, "Trang bị", { bold: true, center: true, fontSize: 12 }),
-      createCell(COL_NOTE, "Ghi chú", { bold: true, center: true, fontSize: 12 }),
+      createCell(COL_DATE, "Ngày tháng", {
+        bold: true,
+        center: true,
+        fontSize: 12,
+      }),
+      createCell(COL_TIME, "Thời gian", {
+        bold: true,
+        center: true,
+        fontSize: 12,
+      }),
+      createCell(COL_LEADER, "Tổ trưởng", {
+        bold: true,
+        center: true,
+        fontSize: 12,
+      }),
+      createCell(COL_MEMBER, "Tổ viên", {
+        bold: true,
+        center: true,
+        fontSize: 12,
+      }),
+      createCell(COL_EQUIP, "Trang bị", {
+        bold: true,
+        center: true,
+        fontSize: 12,
+      }),
+      createCell(COL_NOTE, "Ghi chú", {
+        bold: true,
+        center: true,
+        fontSize: 12,
+      }),
     ],
   });
 
@@ -637,8 +660,7 @@ export async function exportLichKhttsToWord(
 ): Promise<Blob> {
   const doc = createLichKhttsDocument(params);
   const fileName =
-    customFileName ||
-    `lich_kt_ttks_thang_${params.month}_${params.year}.docx`;
+    customFileName || `lich_kt_ttks_thang_${params.month}_${params.year}.docx`;
   const blob = await DocxHelper.toBlob(doc);
   await DocxHelper.save(doc, fileName);
   return blob;

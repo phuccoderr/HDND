@@ -56,11 +56,10 @@ export const sidebarNavItems: SidebarGroupConfig[] = [
     items: [
       {
         title: "Lịch trực",
-        url: '/',
+        url: "/",
         icon: CalendarSync,
         tooltip: "lịch trực",
         isActive: true,
-
       },
     ],
   },
@@ -110,7 +109,9 @@ export function AppSidebar() {
           className="h-10 w-12  rounded-lg"
         />
         <div className="grid flex-1 text-left leading-tight">
-          <Label variant="body" className="font-semibold">Hội Đồng Nhân Dân</Label>
+          <Label variant="title" className="font-semibold">
+            Hội Đồng Nhân Dân
+          </Label>
           <Label>PK02 Mục Tiêu</Label>
         </div>
       </SidebarHeader>

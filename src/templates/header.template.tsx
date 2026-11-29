@@ -18,6 +18,7 @@ import { sidebarNavItems } from "./app-sidebar.template";
 import { useStoreButtonHeader } from "@/stores/work-space.store";
 import { useCurrentCommandQuery } from "@/apis/commands.api";
 import { useCurrentDutyQuery } from "@/apis/duties.api";
+import { Label } from "@/components/ui/label";
 
 const SidebarSearchCommand = () => {
   const [open, setOpen] = useState(false);
@@ -50,7 +51,7 @@ const SidebarSearchCommand = () => {
         aria-label="Tìm kiếm menu"
       >
         <Search data-icon="inline-start" />
-        <span className="hidden sm:inline">Tìm kiếm...</span>
+        <Label className="hidden sm:inline">Tìm kiếm...</Label>
         <kbd className="pointer-events-none hidden h-5 items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground select-none sm:inline-flex">
           Ctrl K
         </kbd>
@@ -127,19 +128,19 @@ const Header = () => {
     <div className="sticky top-0 z-20 border-b  bg-background/70 backdrop-blur-md ">
       <div className="flex justify-between p-2 items-center">
         <div className="flex gap-2">
-          <Button onClick={toggleSidebar} variant="outline" size="icon">
+          <Button onClick={toggleSidebar} variant="outline" size="icon-sm">
             <Menu />
           </Button>
-          <div className="flex flex-col text-xs">
-            <span>Chỉ huy: {command?.employee?.full_name}</span>
-            <span>Trực ban: {duty?.employee?.full_name}</span>
+          <div className="flex flex-col text-xs gap-1">
+            <Label>Chỉ huy: {command?.employee?.full_name}</Label>
+            <Label>Trực ban: {duty?.employee?.full_name}</Label>
           </div>
         </div>
         {/* Search & Theme */}
         <div className="flex items-center gap-2">
           <SidebarSearchCommand />
           {open && <Button onClick={() => handleClick()}>Lưu</Button>}
-          <Button onClick={toggleTheme} variant="outline" size="icon">
+          <Button onClick={toggleTheme} variant="outline" size="icon-sm">
             <Sun className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
             <Moon className="absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
             <span className="sr-only">Toggle theme</span>

@@ -10,6 +10,7 @@ import TimeInput, { type TimeValue } from "@/components/ui/time-input";
 import { Plus, Trash2 } from "lucide-react";
 import ComboboxFieldWork from "../../../components/combobox-common.component";
 import type { Employee } from "@/pages/users/components/employee-form.schema";
+import { Label } from "@/components/ui/label";
 
 let idCounter = 0;
 export const nextId = (): string => `shift-${Date.now()}-${idCounter++}`;
@@ -169,22 +170,20 @@ export function ShiftColumn({
   const availableEmployees = employees ?? [];
   return (
     <Card className="flex flex-col overflow-hidden py-0 gap-0 flex-1 text-[12px]">
-      <CardHeader className={`gap-0.5 border-b py-3 ${accent.headerBg}`}>
+      <CardHeader className={`gap-0.5 border-b ${accent.headerBg}`}>
         <CardTitle
-          className={`flex items-center gap-2 text-[12px] dark:text-muted ${accent.text}`}
+          className={`flex items-center gap-2 dark:text-muted ${accent.text}`}
         >
           <span
-            className={`flex size-6 items-center justify-center rounded-md ${accent.iconBg}`}
+            className={`flex size-4 items-center justify-center rounded-sm ${accent.iconBg}`}
           >
             {icon}
           </span>
-          {title}
+          <Label>{title}</Label>
         </CardTitle>
-        <CardDescription className="font-mono text-xs">
-          {rangeLabel}
-        </CardDescription>
+        <CardDescription className="font-mono">{rangeLabel}</CardDescription>
       </CardHeader>
-      <CardContent className="flex flex-1 flex-col gap-1.5 p-3">
+      <CardContent className="flex flex-1 flex-col gap-1.5">
         {shifts.length === 0 && (
           <p className="py-4 text-center text-[12px] text-muted-foreground">
             Chưa có ca trực nào
@@ -197,10 +196,11 @@ export function ShiftColumn({
           return (
             <div
               key={shift.id}
-              className={`group flex items-center gap-2 rounded-lg border bg-background px-2 py-1.5 transition-colors ${overlapIds.has(shift.id)
+              className={`group flex items-center gap-2 rounded-lg border bg-background px-2 py-1.5 transition-colors ${
+                overlapIds.has(shift.id)
                   ? "border-destructive/60 bg-destructive/5"
                   : "border-border hover:border-foreground/20"
-                }`}
+              }`}
             >
               <div className="inline-flex items-center gap-1">
                 <TimeInput
@@ -226,7 +226,7 @@ export function ShiftColumn({
                 }}
                 optionLabel={(value) =>
                   value.full_name.split(" ")[
-                  value.full_name.split(" ").length - 1
+                    value.full_name.split(" ").length - 1
                   ]
                 }
               />

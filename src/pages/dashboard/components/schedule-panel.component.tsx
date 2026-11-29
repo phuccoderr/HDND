@@ -239,6 +239,7 @@ const SchedulePanel = () => {
           <Label>Thời gian:</Label>
           <AnimatedCalendar
             mode="single"
+            size="sm"
             locale={vi}
             value={date}
             onChange={setDate}

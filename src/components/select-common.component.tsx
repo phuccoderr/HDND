@@ -6,6 +6,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"; // Điều chỉnh đường dẫn import cho phù hợp dự án của bạn
+import { Label } from "./ui/label";
 
 export type SelectFieldItem = {
   value: string;
@@ -36,9 +37,9 @@ export const SelectCommon = ({
     <Select value={value} onValueChange={onValueChange} disabled={disabled}>
       <SelectTrigger className="text-blue-fg bg-blue-bg focus-visible:border-transparent focus-visible:ring-0 focus-visible:outline-none [&>svg]:hidden">
         <SelectValue placeholder={placeholder}>
-          <span className="text-blue-fg">
+          <Label className="text-blue-fg">
             {selectedItem ? selectedItem.label : placeholder}
-          </span>
+          </Label>
         </SelectValue>
       </SelectTrigger>
 

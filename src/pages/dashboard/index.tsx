@@ -187,8 +187,8 @@ const DashboardPage = () => {
       <Label className="p-2">{calendarTitle}</Label>
       <div className="flex justify-between items-center p-2">
         <div className="flex gap-1 items-center">
-          <Button size="sm" onClick={goToday}>
-            Hôm nay
+          <Button onClick={goToday}>
+            <Label>Hôm nay</Label>
           </Button>
           <Button onClick={goPrev} size="icon-xs" variant="ghost">
             <ChevronLeft />

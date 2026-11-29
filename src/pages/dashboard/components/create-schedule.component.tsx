@@ -20,6 +20,7 @@ import { ScheduleFormFields } from "./schedule-form-fields.component";
 import { toast } from "sonner";
 import { useInsertScheduleToEmployees } from "@/apis/employees_schedules.api";
 import { useInsertSchedule } from "@/apis/schedules.api";
+import { Label } from "@/components/ui/label";
 
 type Props = {
   refetch: () => void;
@@ -69,9 +70,9 @@ const CreateSchedule = ({ refetch }: Props) => {
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogTrigger asChild>
-        <Button size="sm">
-          <span className="hidden lg:inline">+ Thêm sự kiện</span>
-          <span className="lg:hidden">+</span>
+        <Button>
+          <Label className="hidden lg:inline">+ Thêm sự kiện</Label>
+          <Label className="lg:hidden">+</Label>
         </Button>
       </DialogTrigger>
       <DialogContent>

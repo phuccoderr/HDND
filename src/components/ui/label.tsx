@@ -13,7 +13,7 @@ const labelVariants = cva(
       variant: {
         // Text thường
         default: "text-xs leading-none font-medium",
-        body: "text-sm leading-normal font-normal",
+        title: "text-sm leading-normal font-normal",
         // Tiêu đề
         h1: "text-4xl leading-tight font-extrabold tracking-tight",
         h2: "text-3xl leading-tight font-semibold tracking-tight",

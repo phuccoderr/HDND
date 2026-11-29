@@ -32,7 +32,7 @@ import {
   subMonths,
   subYears,
 } from "date-fns";
-import { enUS } from "date-fns/locale";
+import { vi } from "date-fns/locale";
 import {
   AlertCircle,
   Calendar as CalendarIcon,
@@ -61,6 +61,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
+import { Label } from "./label";
 
 // ============================================================================
 // TYPES
@@ -209,97 +210,97 @@ interface InternalCalendarProps extends BaseCalendarProps {
 
 const defaultLocaleStrings: CalendarLocale = {
   weekdays: [
-    "Sunday",
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
+    "Chủ nhật",
+    "Thứ hai",
+    "Thứ ba",
+    "Thứ tư",
+    "Thứ năm",
+    "Thứ sáu",
+    "Thứ bảy",
   ],
-  weekdaysShort: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"],
+  weekdaysShort: ["CN", "T2", "T3", "T4", "T5", "T6", "T7"],
   months: [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
+    "Tháng 1",
+    "Tháng 2",
+    "Tháng 3",
+    "Tháng 4",
+    "Tháng 5",
+    "Tháng 6",
+    "Tháng 7",
+    "Tháng 8",
+    "Tháng 9",
+    "Tháng 10",
+    "Tháng 11",
+    "Tháng 12",
   ],
   monthsShort: [
-    "Jan",
-    "Feb",
-    "Mar",
-    "Apr",
-    "May",
-    "Jun",
-    "Jul",
-    "Aug",
-    "Sep",
-    "Oct",
-    "Nov",
-    "Dec",
+    "Thg 1",
+    "Thg 2",
+    "Thg 3",
+    "Thg 4",
+    "Thg 5",
+    "Thg 6",
+    "Thg 7",
+    "Thg 8",
+    "Thg 9",
+    "Thg 10",
+    "Thg 11",
+    "Thg 12",
   ],
-  today: "Today",
-  clear: "Clear",
-  close: "Close",
-  selectTime: "Select time",
-  backToCalendar: "Back to calendar",
-  selected: "selected",
-  weekNumber: "Week",
+  today: "Hôm nay",
+  clear: "Xóa",
+  close: "Đóng",
+  selectTime: "Chọn giờ",
+  backToCalendar: "Quay lại lịch",
+  selected: "đã chọn",
+  weekNumber: "Tuần",
 };
 
 const defaultPresets: PresetRange[] = [
   {
-    label: "Today",
+    label: "Hôm nay",
     getValue: () => ({
       from: startOfDay(new Date()),
       to: startOfDay(new Date()),
     }),
   },
   {
-    label: "Yesterday",
+    label: "Hôm qua",
     getValue: () => ({
       from: startOfDay(subDays(new Date(), 1)),
       to: startOfDay(subDays(new Date(), 1)),
     }),
   },
   {
-    label: "Last 7 days",
+    label: "7 ngày qua",
     getValue: () => ({
       from: startOfDay(subDays(new Date(), 6)),
       to: startOfDay(new Date()),
     }),
   },
   {
-    label: "Last 30 days",
+    label: "30 ngày qua",
     getValue: () => ({
       from: startOfDay(subDays(new Date(), 29)),
       to: startOfDay(new Date()),
     }),
   },
   {
-    label: "This month",
+    label: "Tháng này",
     getValue: () => ({
       from: startOfMonth(new Date()),
       to: endOfMonth(new Date()),
     }),
   },
   {
-    label: "Last month",
+    label: "Tháng trước",
     getValue: () => ({
       from: startOfMonth(subMonths(new Date(), 1)),
       to: endOfMonth(subMonths(new Date(), 1)),
     }),
   },
   {
-    label: "This year",
+    label: "Năm nay",
     getValue: () => ({
       from: startOfYear(new Date()),
       to: endOfYear(new Date()),
@@ -310,7 +311,7 @@ const defaultPresets: PresetRange[] = [
 const sizeClasses = {
   sm: {
     cell: "h-7 w-7 text-xs",
-    header: "text-xs lg:text-sm",
+    header: "text-xs",
     container: "p-2",
   },
   md: { cell: "h-9 w-9 text-sm", header: "text-base", container: "p-4" },
@@ -617,7 +618,7 @@ const MonthPicker = React.memo(
               onClick={() => !isDisabled && onSelect(index)}
               disabled={isDisabled}
               className={cn(
-                "rounded-lg px-2 py-3 font-medium text-xs lg:text-sm transition-all focus:outline-none focus:ring-2 focus:ring-primary",
+                "rounded-lg px-2 py-3 font-medium text-xs transition-all focus:outline-none focus:ring-2 focus:ring-primary",
                 isSelected
                   ? "bg-primary text-primary-foreground shadow-md"
                   : "text-foreground hover:bg-accent",
@@ -680,7 +681,7 @@ const YearPicker = React.memo(
           >
             <ChevronsLeft className="h-4 w-4" />
           </button>
-          <span className="font-medium text-muted-foreground text-xs lg:text-sm">
+          <span className="font-medium text-muted-foreground text-xs">
             {years[0]} – {years[years.length - 1]}
           </span>
           <button
@@ -721,7 +722,7 @@ const YearPicker = React.memo(
                 onClick={() => !isDisabled && onSelect(year)}
                 disabled={isDisabled}
                 className={cn(
-                  "rounded-lg px-2 py-3 font-medium text-xs lg:text-sm transition-all focus:outline-none focus:ring-2 focus:ring-primary",
+                  "rounded-lg px-2 py-3 font-medium text-xs transition-all focus:outline-none focus:ring-2 focus:ring-primary",
                   isSelected
                     ? "bg-primary text-primary-foreground shadow-md"
                     : "text-foreground hover:bg-accent",
@@ -756,7 +757,7 @@ const PresetsPanel = React.memo(
       aria-label="Quick date presets"
     >
       <span className="mb-2 block font-semibold text-muted-foreground text-xs lg:text-sm uppercase tracking-wider">
-        Quick Select
+        Chọn nhanh
       </span>
       {presets.map((preset, index) => (
         <motion.button
@@ -810,7 +811,7 @@ const CalendarContent = React.memo(
     disabled = false,
     readOnly = false,
     localeStrings = defaultLocaleStrings,
-    locale = enUS,
+    locale = vi,
     onMonthChange,
     onYearChange,
     onViewChange,
@@ -1500,7 +1501,7 @@ const CalendarContent = React.memo(
                 }
                 disabled={disabled}
                 className={cn(
-                  "rounded-lg px-2 py-1 font-bold transition-colors hover:bg-accent",
+                  "rounded-lg px-1 py-1 font-bold transition-colors hover:bg-accent",
                   sizes.header,
                 )}
                 aria-label={`Select year, currently ${format(currentMonth, "yyyy")}`}
@@ -1608,7 +1609,7 @@ const CalendarContent = React.memo(
                 handleViewChange("time");
               }}
               disabled={disabled}
-              className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-accent/50 py-2 font-medium text-xs lg:text-sm transition-colors hover:bg-accent disabled:opacity-50"
+              className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-accent/50 py-2 font-medium text-xs transition-colors hover:bg-accent disabled:opacity-50"
             >
               <Clock className="h-4 w-4" />
               {value instanceof Date
@@ -1626,7 +1627,7 @@ const CalendarContent = React.memo(
                 handleViewChange("days");
               }}
               disabled={disabled}
-              className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-accent/50 py-2 font-medium text-xs lg:text-sm transition-colors hover:bg-accent disabled:opacity-50"
+              className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-accent/50 py-2 font-medium text-xs transition-colors hover:bg-accent disabled:opacity-50"
             >
               <CalendarIcon className="h-4 w-4" />
               {localeStrings.backToCalendar}
@@ -1688,7 +1689,7 @@ export function AnimatedCalendar({
   value: controlledValue,
   defaultValue,
   onChange,
-  placeholder = "Pick a date",
+  placeholder = "Chọn ngày",
   disabled = false,
   readOnly = false,
   required = false,
@@ -1699,7 +1700,7 @@ export function AnimatedCalendar({
   formatStr,
   showTime,
   use24Hour = true,
-  locale = enUS,
+  locale = vi,
   localeStrings: customLocaleStrings,
   onOpen,
   onClose,
@@ -1800,16 +1801,14 @@ export function AnimatedCalendar({
             aria-haspopup="dialog"
             className={cn(
               sizeClasses[size],
-              "justify-start text-left font-normal h-6 lg:h-8 w-full",
+              "justify-start text-left font-normal h-6 w-full",
               !value && "text-muted-foreground",
               error && "border-destructive focus:ring-destructive",
               className,
             )}
           >
-            <CalendarIcon className="mr-2 h-4 w-4 shrink-0" />
-            <span className="flex-1 truncate text-xs lg:text-sm">
-              {getDisplayValue}
-            </span>
+            <CalendarIcon className="mr-2 h-3 w-3 shrink-0" />
+            <Label className="flex-1">{getDisplayValue}</Label>
             {required && <span className="ml-1 text-destructive">*</span>}
           </Button>
         </PopoverTrigger>

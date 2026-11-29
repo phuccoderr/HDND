@@ -21,9 +21,6 @@ export default function LichKhttsPage() {
   const [params, setParams] = useState<LichKhttsParams>({
     month: initialMonth,
     year: initialYear,
-    planNumber: "11/KH-PK04-Đ5",
-    decisionNumber: "11/KH-PK02-Đ5",
-    unitName: "Văn phòng Đoàn ĐBQH và HĐND TP. Cần Thơ",
     leaderName: "Vũ Quốc Ca",
     equipmentDefault: "Dùi cui, khóa số 8",
     shiftsPerDay: 4,
@@ -62,7 +59,14 @@ export default function LichKhttsPage() {
       equipmentDefault: params.equipmentDefault,
     });
     setRows(newRows);
-  }, [params.month, params.year, params.shiftsPerDay, employees]);
+  }, [
+    params.month,
+    params.year,
+    params.shiftsPerDay,
+    employees,
+    params.leaderName,
+    params.equipmentDefault,
+  ]);
 
   // Cập nhật preview Blob mỗi khi rows hoặc params thay đổi
   useEffect(() => {

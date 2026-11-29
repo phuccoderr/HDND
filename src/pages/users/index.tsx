@@ -290,14 +290,16 @@ const UserPage = () => {
     <div className="space-y-4 p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold">Quản lý nhân viên</h1>
-          <p className="text-sm text-muted-foreground">
+          <Label variant="h4" className="font-semibold">
+            Quản lý nhân viên
+          </Label>
+          <Label className="text-muted-foreground">
             Thêm, sửa và xóa thông tin nhân viên trong hệ thống.
-          </p>
+          </Label>
         </div>
         <Button onClick={openCreateDialog}>
-          <Plus className="mr-2 h-4 w-4" />
-          Thêm nhân viên
+          <Plus className="mr-1 h-4 w-4" />
+          <Label>Thêm nhân viên</Label>
         </Button>
       </div>
 

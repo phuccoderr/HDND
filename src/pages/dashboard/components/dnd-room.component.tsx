@@ -21,10 +21,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { Label } from "@/components/ui/label";
 import { RestrictToWindow } from "@dnd-kit/dom/modifiers";
-import {
-  useEmployeesQuery,
-  useUpdateEmployees,
-} from "@/apis/employee.api";
+import { useEmployeesQuery, useUpdateEmployees } from "@/apis/employee.api";
 import { toast } from "sonner";
 import type { Employee } from "@/pages/users/components/employee-form.schema";
 
@@ -122,10 +119,8 @@ function RoomRow({
 
   return (
     <Card className="flex-1 border">
-      <CardHeader className="flex items-center gap-2">
-        <span className="text-[12px] font-semibold text-foreground">
-          {roomLabels[roomKey]}
-        </span>
+      <CardHeader className="flex items-center gap-1">
+        <Label>{roomLabels[roomKey]}</Label>
         <Badge variant="secondary" className="gap-1 font-normal text-[12px]">
           <Users className="h-3 w-3" />
           {members.length}

@@ -13,14 +13,14 @@ type Props<T extends FieldValues> = {
   control: Control<T>;
   name: Path<T>;
   label: string;
-  showTime?: boolean
+  showTime?: boolean;
 };
 
 export const CalenderField = <T extends FieldValues>({
   control,
   name,
   label,
-  showTime
+  showTime,
 }: Props<T>) => (
   <Controller
     name={name}

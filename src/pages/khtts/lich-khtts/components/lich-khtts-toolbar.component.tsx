@@ -53,62 +53,58 @@ export function LichKhttsToolbar({
             <ShieldAlert className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-lg font-bold tracking-tight">
+            <Label variant="title" className="font-bold">
               Lịch Tuần Tra Kiểm Soát (KHTTS)
-            </h2>
-            <p className="text-xs text-muted-foreground">
+            </Label>
+            <Label className="text-muted-foreground">
               Bảo vệ mục tiêu Văn phòng Đoàn ĐBQH và HĐND TP. Cần Thơ
-            </p>
+            </Label>
           </div>
         </div>
 
         {/* Nút chuyển chế độ xem và nút tải xuống */}
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center rounded-lg border bg-muted/50 p-0.5">
+          <div className="flex items-center rounded-lg border bg-muted/50">
             <Button
               type="button"
               variant={viewMode === "preview" ? "default" : "ghost"}
-              size="sm"
               onClick={() => onChangeViewMode("preview")}
-              className="gap-1.5 h-7 text-xs"
+              className="gap-1.5"
             >
-              <FileText className="h-3.5 w-3.5" />
-              Xem bản Word
+              <FileText className="h-3 w-3" />
+              <Label>Xem bản Word</Label>
             </Button>
             <Button
               type="button"
               variant={viewMode === "table" ? "default" : "ghost"}
-              size="sm"
               onClick={() => onChangeViewMode("table")}
-              className="gap-1.5 h-7 text-xs"
+              className="gap-1.5"
             >
-              <TableIcon className="h-3.5 w-3.5" />
-              Bảng dữ liệu
+              <TableIcon className="h-3 w-3" />
+              <Label>Bảng dữ liệu</Label>
             </Button>
           </div>
 
           <Button
             type="button"
             variant="outline"
-            size="sm"
             onClick={onRegenerate}
-            className="gap-1.5 h-8 text-xs"
+            className="gap-1.5"
             title="Tạo lại danh sách phân ca theo danh sách nhân sự"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
-            Làm mới danh sách
+            <RotateCcw className="h-3 w-3" />
+            <Label>Làm mới danh sách</Label>
           </Button>
 
           <Button
             type="button"
             variant="default"
-            size="sm"
             onClick={onExport}
             disabled={isExporting}
-            className="gap-1.5 h-8 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white"
+            className="gap-1.5 font-semibold bg-emerald-600 hover:bg-emerald-700 text-white"
           >
-            <Download className="h-3.5 w-3.5" />
-            {isExporting ? "Đang xuất..." : "Xuất file .docx"}
+            <Download className="h-3 w-3" />
+            <Label>{isExporting ? "Đang xuất..." : "Xuất file .docx"}</Label>
           </Button>
         </div>
       </div>
@@ -183,23 +179,12 @@ export function LichKhttsToolbar({
               <SelectValue placeholder="Số ca" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="4">4 ca / ngày (Chuẩn 120 ca/tháng)</SelectItem>
+              <SelectItem value="4">
+                4 ca / ngày (Chuẩn 120 ca/tháng)
+              </SelectItem>
               <SelectItem value="1">1 ca / ngày (30 hàng/tháng)</SelectItem>
             </SelectContent>
           </Select>
-        </div>
-
-        {/* Kế hoạch số */}
-        <div className="flex flex-col gap-1.5">
-          <Label className="text-xs font-medium text-muted-foreground">
-            Kèm theo KH số
-          </Label>
-          <Input
-            type="text"
-            value={params.planNumber || "11/KH-PK04-Đ5"}
-            onChange={(e) => onChangeParams({ planNumber: e.target.value })}
-            className="h-8 text-xs"
-          />
         </div>
 
         {/* Trang bị */}
@@ -224,7 +209,11 @@ export function LichKhttsToolbar({
           <Calendar className="h-4 w-4 text-primary" />
           <span>Thời gian:</span>
           <span className="font-semibold text-foreground">
-            {totalDays} đêm (01/{params.month < 10 ? `0${params.month}` : params.month}/{params.year} đến {totalDays}/{params.month < 10 ? `0${params.month}` : params.month}/{params.year})
+            {totalDays} đêm (01/
+            {params.month < 10 ? `0${params.month}` : params.month}/
+            {params.year} đến {totalDays}/
+            {params.month < 10 ? `0${params.month}` : params.month}/
+            {params.year})
           </span>
         </div>
         <div className="flex items-center gap-1.5">
