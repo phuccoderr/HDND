@@ -22,6 +22,7 @@ import {
   AlarmClockCheck,
   CalendarSync,
   ChevronRight,
+  CirclePlay,
   ClipboardList,
   ShieldCheck,
   User,
@@ -94,6 +95,17 @@ export const sidebarNavItems: SidebarGroupConfig[] = [
         url: "/files/lich-khtts",
         icon: ShieldCheck,
         tooltip: "Lịch tuần tra kiểm soát",
+      },
+    ],
+  },
+  {
+    title: "Công cụ",
+    items: [
+      {
+        title: "Tải YouTube",
+        url: "/tools/youtube",
+        icon: CirclePlay,
+        tooltip: "Tải nhạc (MP3) hoặc video (MP4) từ YouTube",
       },
     ],
   },
