@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import { createBrowserRouter } from "react-router-dom";
+import { PasswordGuard } from "@/components/password-guard.component";
 import Layout from "@/templates/layout.template";
 
 const DashboardPage = lazy(() => import("@/pages/dashboard"));
@@ -35,9 +36,16 @@ const router = createBrowserRouter([
       },
       {
         element: (
-          <LazyPage>
-            <UserPage />
-          </LazyPage>
+          <PasswordGuard
+            expectedHash={import.meta.env.VITE_USERS_PASSWORD_HASH}
+            storageKey="hdnd_users_unlocked"
+            title="Bảo mật trang nhân sự"
+            description="Nhập mật khẩu trang web để truy cập quản lý người dùng."
+          >
+            <LazyPage>
+              <UserPage />
+            </LazyPage>
+          </PasswordGuard>
         ),
         path: "/users",
       },
