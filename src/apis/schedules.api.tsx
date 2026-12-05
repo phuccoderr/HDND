@@ -15,6 +15,8 @@ export type Schedule = {
   employees: Employee[];
   is_updated: boolean;
   employee_ids?: number[];
+  /** Chấm công: id các đồng chí được đánh dấu để xuất Word báo cáo (không ảnh hưởng chức năng khác). */
+  report_employee_ids?: number[];
 };
 
 export const schedulesQueryKey = ["schedules"] as const;

@@ -49,7 +49,14 @@ export async function exportEmployeeScheduleToWord(
   month: number,
   year: number,
 ) {
-  const grouped = getEmployeeMonthlyEvents(schedules, employee.id, year, month);
+  // Báo cáo Word chỉ gồm các ca đã được đánh dấu "xuất Word".
+  const grouped = getEmployeeMonthlyEvents(
+    schedules,
+    employee.id,
+    year,
+    month,
+    { reportOnly: true },
+  );
 
   // ======================= BẢNG 1: QUỐC HIỆU / TIÊU NGỮ =======================
   const headerTable = new Table({

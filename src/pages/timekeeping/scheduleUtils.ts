@@ -1,5 +1,5 @@
 import type { Schedule } from "@/apis/schedules.api";
-import type { ScheduleRow, ScheduleWeek } from "./schedule";
+import type { ScheduleRow, ScheduleWeek, SlotRef } from "./schedule";
 import type { Employee } from "../users/components/employee-form.schema";
 
 
@@ -172,23 +172,51 @@ function isSameSlot(e: Schedule, dateKey: string, startHour: number): boolean {
   );
 }
 
+/** Đồng chí có được đánh dấu "chỉ xuất Word" trong event này không. */
+export function isMarkedForReport(event: Schedule, employeeId: number): boolean {
+  return event.report_employee_ids?.includes(employeeId) ?? false;
+}
+
+/** Ô (dateKey, startHour) đã có đồng chí này chưa (xét mọi event trong ô). */
+export function cellHasEmployee(
+  schedules: Schedule[],
+  dateKey: string,
+  startHour: number,
+  employeeId: number,
+): boolean {
+  return schedules.some(
+    (e) =>
+      isSameSlot(e, dateKey, startHour) &&
+      e.employees.some((emp) => emp.id === employeeId),
+  );
+}
+
+let tempIdCounter = 0;
+
+function createTempScheduleId(): number {
+  tempIdCounter += 1;
+  return -(Date.now() * 1000 + (tempIdCounter % 1000));
+}
+
 /**
  * Thêm 1 nhân sự vào ô (dateKey, startHour).
  * - Nếu ô đã có event ở slot đó -> gộp employee vào event đầu tiên tìm thấy.
  * - Nếu ô chưa có event nào -> tạo event mới (id tạm, cần đồng bộ lại khi lưu server).
+ * - `markForReport`: đánh dấu đồng chí này chỉ để xuất Word báo cáo.
  */
 export function addEmployeeToCell(
   schedules: Schedule[],
   dateKey: string,
   startHour: number,
   employee: Employee,
+  markForReport = false,
 ): Schedule[] {
   const idx = schedules.findIndex((e) => isSameSlot(e, dateKey, startHour));
 
   if (idx === -1) {
     const { start, end } = buildSlotRange(dateKey, startHour);
     const newEvent: Schedule = {
-      id: -Date.now(), // id tạm cho record chưa lưu server
+      id: createTempScheduleId(), // id tạm cho record chưa lưu server
       title: "",
       color: employee.color ?? "blue",
       start_datetime: start,
@@ -198,6 +226,7 @@ export function addEmployeeToCell(
       employees: [employee],
       is_updated: true,
       employee_ids: [employee.id],
+      report_employee_ids: markForReport ? [employee.id] : [],
     };
     return [...schedules, newEvent];
   }
@@ -212,6 +241,9 @@ export function addEmployeeToCell(
         ...(e.employee_ids ?? e.employees.map((x) => x.id)),
         employee.id,
       ],
+      report_employee_ids: markForReport
+        ? Array.from(new Set([...(e.report_employee_ids ?? []), employee.id]))
+        : e.report_employee_ids,
       is_updated: true,
     };
   });
@@ -234,10 +266,70 @@ export function removeEmployeeFromCell(
         employee_ids: (e.employee_ids ?? e.employees.map((x) => x.id)).filter(
           (id) => id !== employeeId,
         ),
+        report_employee_ids: e.report_employee_ids?.filter(
+          (id) => id !== employeeId,
+        ),
         is_updated: true,
       };
     })
     .filter((e) => e.is_all_day || e.employees.length > 0);
+}
+
+/** Bật/tắt đánh dấu "chỉ xuất Word" của 1 đồng chí trong ô (dateKey, startHour). */
+export function toggleReportMarkInCell(
+  schedules: Schedule[],
+  dateKey: string,
+  startHour: number,
+  employeeId: number,
+): Schedule[] {
+  return schedules.map((e) => {
+    if (!isSameSlot(e, dateKey, startHour)) return e;
+    if (!e.employees.some((emp) => emp.id === employeeId)) return e;
+    const ids = e.report_employee_ids ?? [];
+    return {
+      ...e,
+      report_employee_ids: ids.includes(employeeId)
+        ? ids.filter((id) => id !== employeeId)
+        : [...ids, employeeId],
+      is_updated: true,
+    };
+  });
+}
+
+/**
+ * Chuyển 1 đồng chí từ ô nguồn sang ô đích, giữ nguyên trạng thái đánh dấu.
+ * Trả về `null` nếu không chuyển được (không tìm thấy ở ô nguồn, hoặc ô đích đã có đồng chí đó).
+ */
+export function moveEmployeeBetweenCells(
+  schedules: Schedule[],
+  from: SlotRef,
+  to: SlotRef,
+  employeeId: number,
+): Schedule[] | null {
+  if (cellHasEmployee(schedules, to.dateKey, to.startHour, employeeId)) {
+    return null;
+  }
+  const source = schedules.find(
+    (e) =>
+      isSameSlot(e, from.dateKey, from.startHour) &&
+      e.employees.some((emp) => emp.id === employeeId),
+  );
+  const employee = source?.employees.find((emp) => emp.id === employeeId);
+  if (!source || !employee) return null;
+
+  const removed = removeEmployeeFromCell(
+    schedules,
+    from.dateKey,
+    from.startHour,
+    employeeId,
+  );
+  return addEmployeeToCell(
+    removed,
+    to.dateKey,
+    to.startHour,
+    employee,
+    isMarkedForReport(source, employeeId),
+  );
 }
 
 const HOUR_ORDER = [6, 8, 10, 12, 14, 16, 18, 20, 22, 0, 2, 4];
@@ -254,11 +346,13 @@ export function getEmployeeMonthlyEvents(
   employeeId: number,
   year: number,
   month1to12: number,
+  options: { reportOnly?: boolean } = {},
 ): { dateKey: string; events: Schedule[] }[] {
   const filtered = schedules.filter(
     (e) =>
       !e.is_all_day &&
       e.employees.some((emp) => emp.id === employeeId) &&
+      (!options.reportOnly || isMarkedForReport(e, employeeId)) &&
       isSameMonth(dateKeyOf(e.start_datetime), year, month1to12),
   );
 

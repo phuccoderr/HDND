@@ -3,6 +3,12 @@ import type { Schedule } from "@/apis/schedules.api";
 export type EmployeeRole = "DUTY" | "EMPLOYEE";
 export type RoomCode = "ROOM1" | "ROOM3" | (string & {});
 
+/** Toạ độ 1 ô trên bảng phân ca: ngày + giờ bắt đầu ca. */
+export interface SlotRef {
+  dateKey: string; // yyyy-MM-dd
+  startHour: number;
+}
+
 /** One 2-hour cell inside the weekly grid. */
 export interface ScheduleCell {
   dateKey: string; // yyyy-MM-dd
