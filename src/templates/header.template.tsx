@@ -11,7 +11,8 @@ import {
   CommandList,
   CommandSeparator,
 } from "@/components/ui/command";
-import { Menu, Moon, Search, Sun } from "lucide-react";
+import { CalendarClock, Menu, Moon, Search, Sun } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { useTheme } from "./theme-provider.template";
 import { useSidebar } from "@/components/animate-ui/components/radix/sidebar";
 import { sidebarNavItems } from "./app-sidebar.template";
@@ -19,6 +20,40 @@ import { useStoreButtonHeader } from "@/stores/work-space.store";
 import { useCurrentCommandQuery } from "@/apis/commands.api";
 import { useCurrentDutyQuery } from "@/apis/duties.api";
 import { Label } from "@/components/ui/label";
+
+const DISCHARGE_DATE_UTC = Date.UTC(2028, 2, 5); // 05/03/2028
+const MS_PER_DAY = 86_400_000;
+
+function getRemainingDischargeDays(now: Date): number {
+  const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.max(0, Math.round((DISCHARGE_DATE_UTC - todayUtc) / MS_PER_DAY));
+}
+
+const DischargeCountdown = () => {
+  const [remainingDays, setRemainingDays] = useState(() =>
+    getRemainingDischargeDays(new Date()),
+  );
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setRemainingDays(getRemainingDischargeDays(new Date()));
+    }, 60_000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  return (
+    <Badge
+      variant="secondary"
+      className="shrink-0 whitespace-nowrap tabular-nums"
+      title="Đếm ngược đến ngày ra quân 05/03/2028"
+    >
+      <CalendarClock data-icon="inline-start" />
+      {remainingDays > 0
+        ? `Còn ${remainingDays} ngày ra quân`
+        : "Đã đến ngày ra quân"}
+    </Badge>
+  );
+};
 
 const SidebarSearchCommand = () => {
   const [open, setOpen] = useState(false);
@@ -136,8 +171,9 @@ const Header = () => {
             <Label>Trực ban: {duty?.employee?.full_name}</Label>
           </div>
         </div>
-        {/* Search & Theme */}
+        {/* Countdown, Search & Theme */}
         <div className="flex items-center gap-2">
+          <DischargeCountdown />
           <SidebarSearchCommand />
           {open && <Button onClick={() => handleClick()}>Lưu</Button>}
           <Button onClick={toggleTheme} variant="outline" size="icon-sm">
