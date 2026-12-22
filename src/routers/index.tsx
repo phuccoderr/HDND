@@ -9,6 +9,19 @@ const TimekeepingPage = lazy(() => import("@/pages/timekeeping"));
 const LichKhttsPage = lazy(() => import("@/pages/khtts/lich-khtts"));
 const KhttsPage = lazy(() => import("@/pages/khtts/khtts"));
 const YouTubeDownloaderPage = lazy(() => import("@/pages/tools/youtube"));
+const JsonFormatPage = lazy(() => import("@/pages/tools/json-format"));
+const WordToPdfPage = lazy(
+  () => import("@/pages/tools/convert/word-to-pdf.page"),
+);
+const PdfToWordPage = lazy(
+  () => import("@/pages/tools/convert/pdf-to-word.page"),
+);
+const ExcelToWordPage = lazy(
+  () => import("@/pages/tools/convert/excel-to-word.page"),
+);
+const TranslatePdfPage = lazy(
+  () => import("@/pages/tools/convert/translate-pdf.page"),
+);
 
 const RouteFallback = () => (
   <div className="flex min-h-32 items-center justify-center text-sm text-muted-foreground">
@@ -81,6 +94,46 @@ const router = createBrowserRouter([
           </LazyPage>
         ),
         path: "/tools/youtube",
+      },
+      {
+        element: (
+          <LazyPage>
+            <JsonFormatPage />
+          </LazyPage>
+        ),
+        path: "/tools/json-format",
+      },
+      {
+        element: (
+          <LazyPage>
+            <WordToPdfPage />
+          </LazyPage>
+        ),
+        path: "/tools/convert/word-to-pdf",
+      },
+      {
+        element: (
+          <LazyPage>
+            <PdfToWordPage />
+          </LazyPage>
+        ),
+        path: "/tools/convert/pdf-to-word",
+      },
+      {
+        element: (
+          <LazyPage>
+            <ExcelToWordPage />
+          </LazyPage>
+        ),
+        path: "/tools/convert/excel-to-word",
+      },
+      {
+        element: (
+          <LazyPage>
+            <TranslatePdfPage />
+          </LazyPage>
+        ),
+        path: "/tools/convert/translate-pdf",
       },
     ],
   },

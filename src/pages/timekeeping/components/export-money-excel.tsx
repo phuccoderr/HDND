@@ -4,7 +4,7 @@ import { EMPLOYEE_RANK_LABELS, type Employee } from "@/pages/users/components/em
 import { ExcelHelper } from "@/utils/excel.util";
 import ExcelJS from "exceljs";
 import { saveAs } from "file-saver";
-import { dateKeyOf } from "../scheduleUtils";
+import { dateKeyOf, hourOf, isSameMonth } from "../scheduleUtils";
 
 export const exportMoneyExcel = async (
   employees: Employee[],
@@ -23,31 +23,35 @@ export const exportMoneyExcel = async (
     views: [{ state: "frozen", ySplit: 0, xSplit: 1 }],
   });
 
-  const scheduleCountByEmployeeAndDay = new Map<string, number>();
+  const slotsByEmployeeAndDay = new Map<string, Set<number>>();
 
   for (const schedule of schedules) {
     if (schedule.is_all_day) continue;
 
     const dateKey = dateKeyOf(schedule.start_datetime);
+    if (!isSameMonth(dateKey, year, month)) continue;
+
+    const startHour = hourOf(schedule.start_datetime);
     for (const emp of schedule.employees) {
       const key = `${emp.id}|${dateKey}`;
-      scheduleCountByEmployeeAndDay.set(
-        key,
-        (scheduleCountByEmployeeAndDay.get(key) ?? 0) + 1,
-      );
+      let slots = slotsByEmployeeAndDay.get(key);
+      if (!slots) {
+        slots = new Set<number>();
+        slotsByEmployeeAndDay.set(key, slots);
+      }
+      slots.add(startHour);
     }
   }
 
-  const eligibleDaysByEmployee = new Map<number, Set<string>>();
+  const eligibleDaysByEmployee = new Map<number, number>();
 
-  for (const [key, count] of scheduleCountByEmployeeAndDay) {
-    if (count >= 2) {
-      const [employeeIdStr, dateKey] = key.split("|");
-      const employeeId = Number(employeeIdStr);
-
-      const set = eligibleDaysByEmployee.get(employeeId) ?? new Set<string>();
-      set.add(dateKey);
-      eligibleDaysByEmployee.set(employeeId, set);
+  for (const [key, slots] of slotsByEmployeeAndDay) {
+    if (slots.size >= 2) {
+      const employeeId = Number(key.slice(0, key.indexOf("|")));
+      eligibleDaysByEmployee.set(
+        employeeId,
+        (eligibleDaysByEmployee.get(employeeId) ?? 0) + 1,
+      );
     }
   }
 
@@ -176,7 +180,7 @@ export const exportMoneyExcel = async (
     row.getCell(9).alignment = ExcelHelper.createAlignment();
     row.getCell(9).border = ExcelHelper.createBorder();
 
-    const daysCount = eligibleDaysByEmployee.get(emp.id)?.size ?? 0;
+    const daysCount = eligibleDaysByEmployee.get(emp.id) ?? 0;
     row.getCell(10).value = daysCount;
     row.getCell(10).font = ExcelHelper.createFont({ size: 8 });
     row.getCell(10).alignment = ExcelHelper.createAlignment();

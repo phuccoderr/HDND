@@ -64,6 +64,13 @@
 
   --color-night-shift-bg: var(--night-shift-bg);
   --color-night-shift-fg: var(--night-shift-fg);
+
+  --color-json-key: var(--json-key);
+  --color-json-string: var(--json-string);
+  --color-json-number: var(--json-number);
+  --color-json-boolean: var(--json-boolean);
+  --color-json-null: var(--json-null);
+  --color-json-punctuation: var(--json-punctuation);
 }
 
 :root {
@@ -117,6 +124,13 @@
 
   --night-shift-bg: oklch(94% 0.03 260);
   --night-shift-fg: oklch(40% 0.12 260);
+
+  --json-key: oklch(0.45 0.16 255);
+  --json-string: oklch(0.45 0.14 150);
+  --json-number: oklch(0.48 0.16 55);
+  --json-boolean: oklch(0.47 0.18 305);
+  --json-null: oklch(0.5 0.19 20);
+  --json-punctuation: oklch(0.5 0 0);
 }
 
 .dark {
@@ -154,6 +168,13 @@
 
   --night-shift-bg: oklch(25% 0.04 260);
   --night-shift-fg: oklch(80% 0.08 260);
+
+  --json-key: oklch(0.76 0.13 245);
+  --json-string: oklch(0.78 0.14 152);
+  --json-number: oklch(0.8 0.14 68);
+  --json-boolean: oklch(0.77 0.16 305);
+  --json-null: oklch(0.74 0.17 22);
+  --json-punctuation: oklch(0.66 0 0);
 }
 
 @layer base {

@@ -20,20 +20,27 @@ import {
 } from "@/components/ui/collapsible";
 import {
   AlarmClockCheck,
+  ArrowLeftRight,
+  Braces,
   CalendarSync,
   ChevronRight,
   CirclePlay,
   ClipboardList,
+  FileSpreadsheet,
+  FileText,
+  FileType2,
+  Languages,
   ShieldCheck,
   User,
   type LucideIcon,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Label } from "@/components/ui/label";
 
 export interface SidebarSubItem {
   title: string;
   url: string;
+  icon?: LucideIcon;
 }
 
 export interface SidebarItem {
@@ -107,11 +114,47 @@ export const sidebarNavItems: SidebarGroupConfig[] = [
         icon: CirclePlay,
         tooltip: "Tải nhạc (MP3) hoặc video (MP4) từ YouTube",
       },
+      {
+        title: "Định dạng JSON",
+        url: "/tools/json-format",
+        icon: Braces,
+        tooltip: "Định dạng, kiểm tra, thu gọn và xem cấu trúc JSON",
+      },
+      {
+        title: "Chuyển đổi tệp",
+        icon: ArrowLeftRight,
+        tooltip: "Chuyển đổi Word, PDF, Excel và dịch tài liệu PDF",
+        isActive: true,
+        items: [
+          {
+            title: "Word sang PDF",
+            url: "/tools/convert/word-to-pdf",
+            icon: FileText,
+          },
+          {
+            title: "PDF sang Word",
+            url: "/tools/convert/pdf-to-word",
+            icon: FileType2,
+          },
+          {
+            title: "Excel sang Word",
+            url: "/tools/convert/excel-to-word",
+            icon: FileSpreadsheet,
+          },
+          {
+            title: "Dịch PDF",
+            url: "/tools/convert/translate-pdf",
+            icon: Languages,
+          },
+        ],
+      },
     ],
   },
 ];
 
 export function AppSidebar() {
+  const { pathname } = useLocation();
+
   return (
     <Sidebar collapsible="icon" className="bg-muted">
       <SidebarHeader className="flex flex-row gap-2 items-center">
@@ -137,32 +180,45 @@ export function AppSidebar() {
 
                 // Trường hợp 1: Menu có sub-items (Collapsible)
                 if (item.items && item.items.length > 0) {
+                  const hasActiveSub = item.items.some(
+                    (subItem) => pathname === subItem.url,
+                  );
                   return (
                     <Collapsible
                       key={itemIdx}
                       asChild
-                      defaultOpen={item.isActive}
+                      defaultOpen={item.isActive || hasActiveSub}
                       className="group/collapsible"
                     >
                       <SidebarMenuItem>
                         <CollapsibleTrigger asChild>
-                          <SidebarMenuButton tooltip={item.tooltip}>
-                            {Icon && <Icon />}
-                            <Label>{item.title}</Label>
+                          <SidebarMenuButton
+                            tooltip={item.tooltip}
+                            isActive={hasActiveSub}
+                          >
+                            {Icon ? <Icon /> : null}
+                            <span>{item.title}</span>
                             <ChevronRight className="ml-auto transition-transform duration-300 group-data-[state=open]/collapsible:rotate-90" />
                           </SidebarMenuButton>
                         </CollapsibleTrigger>
                         <CollapsibleContent className="data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down">
                           <SidebarMenuSub>
-                            {item.items.map((subItem, subIdx) => (
-                              <SidebarMenuSubItem key={subIdx}>
-                                <SidebarMenuSubButton asChild>
-                                  <Link to={subItem.url}>
-                                    <Label>{subItem.title}</Label>
-                                  </Link>
-                                </SidebarMenuSubButton>
-                              </SidebarMenuSubItem>
-                            ))}
+                            {item.items.map((subItem, subIdx) => {
+                              const SubIcon = subItem.icon;
+                              return (
+                                <SidebarMenuSubItem key={subIdx}>
+                                  <SidebarMenuSubButton
+                                    asChild
+                                    isActive={pathname === subItem.url}
+                                  >
+                                    <Link to={subItem.url}>
+                                      {SubIcon ? <SubIcon /> : null}
+                                      <span>{subItem.title}</span>
+                                    </Link>
+                                  </SidebarMenuSubButton>
+                                </SidebarMenuSubItem>
+                              );
+                            })}
                           </SidebarMenuSub>
                         </CollapsibleContent>
                       </SidebarMenuItem>
@@ -173,9 +229,13 @@ export function AppSidebar() {
                 // Trường hợp 2: Menu đơn lẻ
                 return (
                   <SidebarMenuItem key={itemIdx}>
-                    <SidebarMenuButton asChild tooltip={item.tooltip}>
+                    <SidebarMenuButton
+                      asChild
+                      tooltip={item.tooltip}
+                      isActive={pathname === item.url}
+                    >
                       <Link to={item.url || "#"}>
-                        {Icon && <Icon />}
+                        {Icon ? <Icon /> : null}
                         <span>{item.title}</span>
                       </Link>
                     </SidebarMenuButton>
